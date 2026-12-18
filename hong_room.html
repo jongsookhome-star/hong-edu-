@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 집 탈출 작전 | AI 강사 홍종숙의 디지털 안전 교실</title>
+<meta name="claude:search" content="어르신을 위한 디지털·AI 안전 방탈출 게임입니다. 거실 그림 속 휴대폰, 컴퓨터, 텔레비전, 서류를 눌러 스미싱, AI 질문법, 가짜 목소리 전화 같은 문제를 풀고 비밀번호를 모아 현관문을 엽니다. 큰 글씨와 읽어 주기 기능, 3단계 난이도, 탈출 인증서가 있습니다.">
+
+<meta property="og:title" content="우리 집 탈출 작전 | AI 강사 홍종숙">
+<meta property="og:description" content="거실 문이 잠겼어요! 디지털·AI 생활 미션 4개를 풀고 현관문을 열어 보세요.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1b1530;color:#fff;font:20px/1.6 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;text-align:center}
+main{max-width:1300px;margin:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 3%}
+header b{color:#ffd37a;font-size:22px}
+footer{font-size:17px;color:#d9cfee}
+button,select,input{font:inherit;color:#fff;background:#2f2550;border:2px solid #8b7bc4;border-radius:14px;padding:12px 18px;cursor:pointer}
+button:hover,button:focus-visible{background:#463a74;border-color:#ffd37a;outline:none}
+.go{background:#ffd37a;color:#2a1a00;font-weight:bold;border-color:#ffd37a}
+.go:hover,.go:focus-visible{background:#ffe6ad}
+#clock{font:bold 24px monospace;color:#ffd37a}
+
+/* 거실 장면 (그림 파일 없이 CSS로 그림) */
+section{position:relative;aspect-ratio:16/9;overflow:hidden;container-type:inline-size;border-radius:18px;background:#000}
+#cam{position:absolute;inset:0;transition:transform 3.2s cubic-bezier(.45,0,.2,1);transform-origin:50% 50%}
+#scene,#photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#photo{display:none}.hasPhoto #photo{display:block}.hasPhoto #scene{display:none}
+#layer video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tvScreen{animation:flick 3s infinite}@keyframes flick{0%,100%{opacity:1}50%{opacity:.82}53%{opacity:1}}
+.tvGlow{animation:flick 3s infinite}
+.phoneGlow{animation:pulse 1.6s infinite}.ring .phoneGlow{animation-duration:.3s}@keyframes pulse{50%{opacity:.2}}
+#led{animation:pulse 1.2s infinite}.locking #led{animation-duration:.2s}#led.green{fill:#3dff7a;animation:none}
+.lampGlow{animation:lamp 7s ease-in-out infinite}@keyframes lamp{50%{opacity:.8}}
+#doorPanel{transform-box:fill-box;transform-origin:left center;transition:transform 2.6s ease-in}
+.open #doorPanel{transform:scaleX(.1)}
+#flash{position:absolute;inset:0;background:radial-gradient(circle at 85% 45%,#fffdf2,#fff3d0 60%,#ffe7b0);opacity:0;pointer-events:none;transition:opacity 2.4s}
+.flash #flash{opacity:1}
+.spot{position:absolute;transform:translate(-50%,-50%);background:#2a1f48f0;border:3px solid #ffd37a;border-radius:40px;font-weight:bold;
+ font-size:clamp(15px,2cqw,24px);padding:10px 18px;white-space:nowrap;box-shadow:0 0 0 7px #ffd37a44}
+.ok{background:#2e7d5b;border-color:#a8f0c9}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,#1b1530f8,#1b1530dd 45%,#1b153000 90%);display:flex;flex-direction:column;justify-content:center;align-items:start;padding:4% 5%;text-align:left}
+.shade h1{font-size:6cqw;margin:0;line-height:1.3;color:#ffd37a}
+.shade p{margin:8px 0;font-size:clamp(18px,2cqw,24px)}
+.who{font-size:clamp(16px,1.7cqw,21px);color:#fff;background:#ffffff1f;border-radius:30px;padding:4px 16px}
+.levels{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.lv[aria-pressed=true]{background:#ffd37a;color:#2a1a00;border-color:#ffd37a;font-weight:bold}
+#topics{color:#c9f0dd;min-height:2.4em;font-size:clamp(16px,1.6cqw,20px)}
+.rule{font-size:17px;color:#fff1d6}
+.film{position:absolute;inset:0;display:grid;align-content:end;padding:0 6% 9%;border-block:5cqw solid #000;background:linear-gradient(transparent 50%,#000c);font-size:3.4cqw;font-weight:bold;line-height:1.5;text-shadow:0 2px 10px #000;color:#fff}
+
+dialog{width:min(620px,96vw);color:#fff;background:#251c42;border:2px solid #8b7bc4;border-radius:22px;text-align:left;padding:26px;font-size:21px}
+dialog::backdrop{background:#0b0716cc}
+dialog h2{color:#ffd37a;margin:6px 0 10px;line-height:1.4}
+dialog small{color:#c9f0dd;font-size:17px}
+dialog button{margin:5px 0}
+.choice{display:block;width:100%;text-align:left;line-height:1.5}
+#note{color:#ffd37a;font-weight:bold}
+#keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#keys button{font-size:26px;padding:14px}
+#pin{font:bold 40px monospace;letter-spacing:.3em;text-align:center}
+#cert{text-align:center;border:3px double #ffd37a;padding:16px;border-radius:12px}
+#cert input{text-align:center;max-width:100%}
+
+@media(max-width:800px){
+ section:has(.shade){aspect-ratio:auto;min-height:520px}
+ .shade{position:relative;background:#1b1530ee;padding:24px 18px;min-height:520px}
+ .shade h1{font-size:40px}
+ .spot{padding:7px 10px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{main,dialog>button{display:none}dialog{position:static;color:#000;background:#fff;border:none}#cert *{color:#000!important;background:#fff!important}}
+</style>
+</head>
+<body>
+<main>
+ <header><b>AI 강사 홍종숙의 디지털 안전 교실</b><span id="clock">대기 중</span>
+  <button id="sound" onclick="toggleSound()">소리 끄기</button></header>
+ <section id="room">
+ <div id="cam">
+ <img id="photo" alt="">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+ <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b3c31"/><stop offset=".6" stop-color="#6e5845"/><stop offset="1" stop-color="#5a4637"/></linearGradient>
+ <linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5232"/><stop offset="1" stop-color="#2e1c0f"/></linearGradient>
+ <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08122b"/><stop offset="1" stop-color="#2a3a68"/></linearGradient>
+ <linearGradient id="gCurtain" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b2f2a"/><stop offset=".25" stop-color="#94453b"/><stop offset=".5" stop-color="#6b2f2a"/><stop offset=".75" stop-color="#94453b"/><stop offset="1" stop-color="#5a2622"/></linearGradient>
+ <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6a40"/><stop offset="1" stop-color="#5c3a1f"/></linearGradient>
+ <linearGradient id="gDoor" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5e3a1e"/><stop offset=".5" stop-color="#7c4f2b"/><stop offset="1" stop-color="#52321a"/></linearGradient>
+ <linearGradient id="gTv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b7bd6"/><stop offset=".55" stop-color="#1b3c78"/><stop offset="1" stop-color="#0c1a38"/></linearGradient>
+ <linearGradient id="gScreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f1ff"/><stop offset="1" stop-color="#c3d6f5"/></linearGradient>
+ <radialGradient id="gLamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd890" stop-opacity=".75"/><stop offset=".4" stop-color="#ffb950" stop-opacity=".25"/><stop offset="1" stop-color="#ffb950" stop-opacity="0"/></radialGradient>
+ <radialGradient id="gTvGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#6aa8ff" stop-opacity=".45"/><stop offset="1" stop-color="#6aa8ff" stop-opacity="0"/></radialGradient>
+ <radialGradient id="gPhoneGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#bfe0ff" stop-opacity=".8"/><stop offset="1" stop-color="#bfe0ff" stop-opacity="0"/></radialGradient>
+ <radialGradient id="gRug" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8a6a8f"/><stop offset=".7" stop-color="#5c4366"/><stop offset=".72" stop-color="#d8c39a"/><stop offset=".76" stop-color="#5c4366"/><stop offset="1" stop-color="#3f2c47"/></radialGradient>
+ <radialGradient id="gVig" cx=".5" cy=".48" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+ <filter id="fBlur"><feGaussianBlur stdDeviation="6"/></filter>
+ <filter id="fShadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".55"/></filter>
+</defs>
+<!-- 벽과 바닥 -->
+<rect width="1600" height="640" fill="url(#gWall)"/>
+<g stroke="#00000030" stroke-width="3" fill="none"><rect x="20" y="470" width="300" height="130"/><rect x="640" y="470" width="0" height="0"/></g>
+<rect y="470" width="1600" height="155" fill="#00000022"/>
+<g stroke="#ffffff14" stroke-width="3" fill="none"><rect x="30" y="485" width="270" height="110" rx="4"/><rect x="1120" y="485" width="100" height="110" rx="4"/><rect x="1500" y="485" width="90" height="110" rx="4"/></g>
+<rect y="612" width="1600" height="22" fill="#2d1f15"/>
+<rect y="634" width="1600" height="266" fill="url(#gFloor)"/>
+<g stroke="#00000055" stroke-width="2"><path d="M0 660H1600M0 692H1600M0 732H1600M0 782H1600M0 842H1600"/>
+ <path d="M140 634v26M520 634v26M900 634v26M1300 634v26M60 660v32M380 660v32M760 660v32M1180 660v32M1520 660v32M220 692v40M640 692v40M1040 692v40M1420 692v40M100 732v50M520 732v50M960 732v50M1380 732v50M300 782v60M760 782v60M1200 782v60M80 842v58M560 842v58M1040 842v58M1500 842v58"/></g>
+<!-- 창문 -->
+<g filter="url(#fShadow)">
+ <rect x="330" y="110" width="270" height="320" fill="#e8dcc6"/>
+ <rect x="345" y="125" width="240" height="290" fill="url(#gSky)"/>
+ <circle cx="530" cy="175" r="22" fill="#fff6d8"/><circle cx="530" cy="175" r="45" fill="#fff6d8" opacity=".12"/>
+ <g id="city" fill="#0b1226"></g>
+ <path d="M465 125v290M345 270h240" stroke="#e8dcc6" stroke-width="10"/>
+</g>
+<path d="M300 90 C320 260 300 380 330 470 L380 470 C360 360 380 200 360 90Z" fill="url(#gCurtain)"/>
+<path d="M630 90 C610 260 630 380 600 470 L550 470 C570 360 550 200 570 90Z" fill="url(#gCurtain)"/>
+<rect x="285" y="80" width="360" height="12" rx="6" fill="#3a2a1e"/>
+<!-- 벽시계 -->
+<g transform="translate(880 130)" filter="url(#fShadow)"><circle r="52" fill="#f3ead8" stroke="#3a2a1e" stroke-width="8"/>
+ <g stroke="#3a2a1e" stroke-width="4"><path d="M0-42v8M0 42v-8M-42 0h8M42 0h-8"/></g>
+ <path d="M0 0V30" stroke="#222" stroke-width="6" stroke-linecap="round"/><path d="M0 0V-36" stroke="#222" stroke-width="4" stroke-linecap="round"/><circle r="5" fill="#a33"/></g>
+<!-- 액자 -->
+<g filter="url(#fShadow)"><rect x="1090" y="200" width="110" height="140" fill="#c9a45c"/><rect x="1102" y="212" width="86" height="116" fill="#7fae9c"/><path d="M1102 300 l30-40 25 28 15-16 16 28v28h-86z" fill="#3f6f5a"/><circle cx="1165" cy="240" r="10" fill="#f6e3a1"/></g>
+<!-- 스탠드 조명 -->
+<circle cx="660" cy="290" r="380" fill="url(#gLamp)" class="lampGlow"/>
+<path d="M660 310V615" stroke="#2a221c" stroke-width="7"/><ellipse cx="660" cy="618" rx="40" ry="8" fill="#2a221c"/>
+<path d="M615 240h90l22 70h-134z" fill="#f4dca7"/><path d="M615 240h90l22 70h-134z" fill="#fff3c9" opacity=".5"/>
+<!-- 책상과 컴퓨터 -->
+<g filter="url(#fShadow)">
+ <rect x="30" y="540" width="300" height="20" rx="3" fill="url(#gWood)"/><rect x="45" y="560" width="14" height="90" fill="#4a2f19"/><rect x="300" y="560" width="14" height="90" fill="#4a2f19"/>
+ <rect x="85" y="370" width="200" height="140" rx="8" fill="#1d2230"/><rect x="95" y="380" width="180" height="118" rx="3" fill="url(#gScreen)"/>
+ <rect x="170" y="510" width="30" height="22" fill="#2a2f3c"/><rect x="140" y="530" width="90" height="10" rx="3" fill="#2a2f3c"/>
+ <g class="chat"><rect x="105" y="392" width="100" height="18" rx="9" fill="#b9cbe8"/><rect x="160" y="418" width="104" height="18" rx="9" fill="#6c5ce7"/><rect x="105" y="444" width="130" height="18" rx="9" fill="#b9cbe8"/><rect x="190" y="470" width="74" height="18" rx="9" fill="#6c5ce7"/></g>
+ <rect x="235" y="527" width="70" height="12" rx="3" fill="#3a3f4c"/>
+</g>
+<!-- TV와 거실장 -->
+<ellipse cx="880" cy="370" rx="320" ry="220" fill="url(#gTvGlow)" class="tvGlow"/>
+<g filter="url(#fShadow)">
+ <rect x="660" y="500" width="440" height="112" rx="6" fill="url(#gWood)"/>
+ <path d="M880 505v102M770 505v102M990 505v102" stroke="#00000040" stroke-width="3"/><g fill="#d8b87a"><rect x="815" y="550" width="20" height="5" rx="2"/><rect x="925" y="550" width="20" height="5" rx="2"/></g>
+ <rect x="715" y="285" width="330" height="200" rx="8" fill="#0e0f14"/><rect x="727" y="297" width="306" height="176" fill="url(#gTv)" class="tvScreen"/>
+ <path d="M727 297h120l-60 176h-60z" fill="#fff" opacity=".07"/>
+ <text x="880" y="370" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff" font-family="sans-serif">뉴스 속보</text>
+ <rect x="755" y="390" width="250" height="14" rx="4" fill="#ffffff55"/><rect x="785" y="414" width="190" height="14" rx="4" fill="#ffffff35"/>
+ <rect x="727" y="448" width="306" height="25" fill="#c62828"/><text x="740" y="467" font-size="15" fill="#fff" font-family="sans-serif">"이것만 먹으면 낫는다?" 광고 주의</text>
+ <rect x="860" y="485" width="40" height="15" fill="#15161c"/>
+</g>
+<!-- 현관문 -->
+<rect x="1240" y="150" width="250" height="490" fill="#2b1d12"/>
+<rect id="doorLight" x="1255" y="165" width="220" height="470" fill="#fffdf2"/>
+<g id="doorPanel" filter="url(#fShadow)">
+ <rect x="1255" y="165" width="220" height="470" fill="url(#gDoor)"/>
+ <g fill="none" stroke="#00000045" stroke-width="5"><rect x="1285" y="195" width="160" height="170" rx="6"/><rect x="1285" y="400" width="160" height="200" rx="6"/></g>
+ <rect x="1272" y="360" width="46" height="90" rx="8" fill="#1a1a1e"/><rect x="1280" y="372" width="30" height="40" rx="3" fill="#2f3340"/>
+ <g fill="#6a7080"><circle cx="1287" cy="380" r="2.5"/><circle cx="1295" cy="380" r="2.5"/><circle cx="1303" cy="380" r="2.5"/><circle cx="1287" cy="390" r="2.5"/><circle cx="1295" cy="390" r="2.5"/><circle cx="1303" cy="390" r="2.5"/><circle cx="1287" cy="400" r="2.5"/><circle cx="1295" cy="400" r="2.5"/><circle cx="1303" cy="400" r="2.5"/></g>
+ <circle id="led" cx="1295" cy="430" r="7" fill="#ff3030"/>
+ <rect x="1325" y="400" width="40" height="10" rx="5" fill="#d8b87a"/>
+</g>
+<rect x="1232" y="142" width="266" height="12" fill="#3a2717"/>
+<!-- 화분 -->
+<g filter="url(#fShadow)"><path d="M1530 560h50l-8 70h-34z" fill="#b35f3a"/><g fill="#3f7a4a"><path d="M1555 560c-40-30-50-90-20-120 5 50 20 80 20 120z"/><path d="M1555 560c30-40 55-70 40-130-20 40-35 80-40 130z"/><path d="M1555 560c-5-60 0-110 10-150 15 50 5 100-10 150z" fill="#4f9a5c"/></g></g>
+<!-- 러그, 탁자, 휴대폰 -->
+<ellipse cx="820" cy="790" rx="380" ry="75" fill="url(#gRug)"/>
+<g filter="url(#fShadow)">
+ <ellipse cx="820" cy="752" rx="190" ry="30" fill="#4a2f19"/><ellipse cx="820" cy="745" rx="190" ry="30" fill="url(#gWood)"/>
+ <rect x="690" y="760" width="12" height="60" fill="#3a2414"/><rect x="938" y="760" width="12" height="60" fill="#3a2414"/>
+ <g class="cup"><rect x="900" y="715" width="30" height="30" rx="4" fill="#efe6d6"/><path d="M930 722c14 0 14 18 0 18" stroke="#efe6d6" stroke-width="5" fill="none"/></g>
+</g>
+<ellipse cx="800" cy="738" rx="80" ry="30" fill="url(#gPhoneGlow)" class="phoneGlow"/>
+<g id="phone" transform="rotate(-12 800 738)"><rect x="770" y="724" width="60" height="28" rx="6" fill="#111"/><rect x="774" y="727" width="52" height="22" rx="3" fill="#cfe6ff"/><rect x="778" y="731" width="34" height="5" rx="2" fill="#2b6cd6"/><rect x="778" y="740" width="44" height="4" rx="2" fill="#6a7a90"/></g>
+<!-- 보조 탁자와 서류 -->
+<g filter="url(#fShadow)">
+ <rect x="150" y="740" width="250" height="18" rx="4" fill="url(#gWood)"/><rect x="165" y="758" width="12" height="110" fill="#3a2414"/><rect x="373" y="758" width="12" height="110" fill="#3a2414"/>
+ <rect x="200" y="716" width="110" height="26" fill="#f5f1e6" transform="rotate(-4 255 729)"/><rect x="210" y="712" width="110" height="26" fill="#fffdf6" transform="rotate(3 265 725)"/>
+ <rect x="226" y="718" width="70" height="4" fill="#9aa"/><rect x="226" y="726" width="50" height="4" fill="#9aa"/>
+ <rect x="330" y="728" width="60" height="8" rx="3" fill="#2b4a8a" transform="rotate(-20 360 732)"/>
+</g>
+<!-- 전체 빛과 그림자 -->
+<rect width="1600" height="900" fill="#ffb060" opacity=".06" style="mix-blend-mode:screen"/>
+<rect width="1600" height="900" fill="url(#gVig)"/>
+</svg>
+ </div>
+ <div id="flash"></div>
+ <div id="layer"></div>
+</section>
+ <footer><span id="status">교육용 가상 상황입니다</span><span id="control"></span><span>제작 · AI 강사 홍종숙</span></footer>
+</main>
+<dialog id="box"></dialog>
+
+<script>
+const TEACHER='AI 강사 홍종숙'
+// 실제 사진·영상을 쓰고 싶으면 이 파일과 같은 폴더에 아래 이름으로 올리세요. 없으면 그림 장면이 나옵니다.
+const MEDIA={photo:'hong-room.jpg',intro:'hong-intro.mp4',exit:'hong-exit.mp4'}
+const $=id=>document.getElementById(id),L=$('layer'),B=$('box'),S=$('status'),C=$('control'),T=$('clock')
+let mute=false,ctx,limit=0,end,timer,shots=[],errors=0,done=[],code=[],active=false,level=0,hints=new Set(),missions=[]
+
+// [제목, 상황, 보기3개, 정답번호, 풀이, 힌트]
+const bank=[
+[
+ ["수상한 택배 문자","휴대폰에 \"[국제발신] 택배 주소가 맞지 않아 배송이 멈췄습니다. 아래 링크에서 주소를 다시 입력하세요\"라는 문자가 왔어요. 어떻게 할까요?",
+  ["링크를 눌러 주소를 다시 입력한다","답장으로 집 주소를 보내 준다","링크는 누르지 않고, 택배가 궁금하면 택배사 공식 앱이나 대표번호로 확인한다"],2,
+  "모르는 번호에서 온 링크는 누르지 않는 것이 가장 안전해요. 확인은 내가 직접 찾은 공식 번호로 합니다.","링크를 누르는 순간 위험이 시작돼요."],
+ ["AI에게 잘 물어보기","AI 챗봇에게 반찬을 추천받으려고 해요. 가장 원하는 답을 잘 받을 수 있는 질문은?",
+  ["반찬 알려 줘","혈압이 높은 70대가 먹기 좋은 싱거운 반찬 3가지를 쉬운 말로 알려 줘","아무거나 맛있는 거"],1,
+  "누가(70대, 혈압), 무엇을(싱거운 반찬), 몇 개를(3가지), 어떻게(쉬운 말로)를 함께 말하면 답이 좋아져요.","나에 대한 정보와 원하는 개수를 넣어 보세요."],
+ ["AI가 알려 준 약 먹는 법","AI가 \"그 약은 하루 세 번 드세요\"라고 답했어요. 어떻게 할까요?",
+  ["AI가 말했으니 바로 그대로 먹는다","약 봉투 설명을 보고, 헷갈리면 약사나 의사에게 꼭 확인한다","AI에게 한 번 더 물어보고 같으면 먹는다"],1,
+  "AI는 틀린 내용을 그럴듯하게 말할 때가 있어요. 건강과 약은 반드시 전문가에게 확인합니다.","같은 AI에게 다시 물어도 확인이 되지는 않아요."],
+ ["휴대폰 비밀번호","휴대폰 잠금 비밀번호로 가장 알맞은 것은?",
+  ["내 생일 0315","1234","남이 짐작하기 어려운 숫자로 정하고, 적어 둔 쪽지는 남이 못 보게 보관한다"],2,
+  "생일이나 1234는 남이 가장 먼저 눌러 보는 번호예요.","가족이나 남이 쉽게 맞힐 수 있는지 생각해 보세요."]
+],
+[
+ ["자녀 목소리 전화","모르는 번호로 아들 목소리가 들려요. \"엄마, 나 사고 났어. 지금 급하게 돈 좀 보내 줘.\" 어떻게 할까요?",
+  ["목소리가 똑같으니 바로 돈을 보낸다","전화를 끊고, 아들의 원래 번호로 직접 전화해서 확인한다","통화 중에 계좌번호를 받아 적어 둔다"],1,
+  "요즘은 AI로 가족 목소리를 흉내 낼 수 있어요. 돈 이야기가 나오면 일단 끊고 직접 확인합니다.","목소리만으로 진짜인지 알 수 있을까요?"],
+ ["손주 사진 올리기","손주 사진을 누구나 볼 수 있는 SNS에 올리려고 해요. 사진에 학교 이름표와 집 주소가 적힌 택배 상자가 보여요.",
+  ["예쁘게 나왔으니 그대로 올린다","얼굴만 가리고 올린다","이름표와 택배 상자를 가리거나, 가족 대화방에만 보낸다"],2,
+  "이름표, 학교, 주소가 함께 보이면 낯선 사람이 아이를 찾을 수 있어요.","얼굴 말고 사진 배경도 살펴보세요."],
+ ["생일 축하 문자 부탁하기","AI에게 손주 생일 축하 문자를 부탁하려고 해요. 가장 잘 만든 부탁은?",
+  ["생일 문자 써 줘","10살 손주에게 보낼 생일 축하 문자를 다정하게 세 줄로, 이모티콘 2개를 넣어 써 줘","재미있게 써 줘"],1,
+  "받는 사람(10살 손주), 말투(다정하게), 길이(세 줄), 꾸밈(이모티콘 2개)을 모두 알려 주었어요.","누구에게, 어떤 느낌으로, 얼마나 길게?"],
+ ["유명인 건강식품 광고","유튜브에서 유명 의사가 \"이것만 먹으면 당뇨가 낫는다\"고 말하는 광고를 봤어요. 어떻게 할까요?",
+  ["유명인이 말했으니 바로 주문한다","AI로 만든 가짜 영상일 수 있으니 사지 않고, 공식 방송이나 병원에서 확인한다","가족 대화방에 퍼뜨려 알려 준다"],1,
+  "AI로 유명인 얼굴과 목소리를 흉내 낸 가짜 광고가 많아요. '이것만 먹으면 낫는다'는 말부터 의심합니다.","너무 좋은 말만 하는 광고는 어떨까요?"]
+],
+[
+ ["검찰청이라는 전화","\"검찰청입니다. 고객님 통장이 범죄에 쓰였습니다. 보안 앱을 설치하세요\"라며 문자로 링크를 보냈어요.",
+  ["시키는 대로 앱을 설치한다","앱을 설치하지 않고 끊은 뒤, 112나 금융감독원 1332에 직접 확인한다","통장 비밀번호를 알려 주고 보호를 부탁한다"],1,
+  "검찰, 경찰, 금융감독원은 전화로 앱 설치나 돈 이체를 요구하지 않아요.","공공기관이 전화로 앱을 깔라고 할까요?"],
+ ["AI 요약 확인하기","건강검진 결과지를 AI에게 요약해 달라고 했더니, 결과지에는 혈당 126인데 요약에는 116이라고 적혀 있어요.",
+  ["요약이 더 보기 쉬우니 요약을 믿는다","두 숫자의 중간인 121로 기억한다","결과지 원본 숫자를 기준으로 하고, 궁금한 점은 의사에게 묻는다"],2,
+  "AI 요약은 숫자를 잘못 옮길 수 있어요. 언제나 원본이 기준입니다.","무엇이 진짜 기록일까요?"],
+ ["AI에 서류 넣기","주민등록번호와 통장 번호가 적힌 서류 사진을 AI에게 보여 주고 정리를 부탁하려고 해요.",
+  ["그대로 사진을 올린다","주민등록번호와 통장 번호를 가리거나 지운 뒤에 올린다","통장 번호만 가리고 올린다"],1,
+  "AI에 넣은 내용은 밖으로 나갈 수 있다고 생각하고, 중요한 개인정보는 모두 지웁니다.","가려야 할 정보가 하나뿐일까요?"],
+ ["키오스크 계산","카페 키오스크에서 아메리카노 3,500원 2잔, 케이크 4,800원 1개를 고르고 1,000원 할인 쿠폰을 썼어요. 내야 할 돈은?",
+  ["9,800원","10,800원","11,800원"],1,
+  "3,500 × 2 = 7,000원, 여기에 4,800원을 더하면 11,800원, 쿠폰 1,000원을 빼면 10,800원이에요.","먼저 모두 더한 다음 쿠폰을 빼 보세요."]
+]],names=['1단계 · 처음','2단계 · 보통','3단계 · 도전']
+const places=[['휴대폰',50,72],['컴퓨터',12,36],['텔레비전',55,27],['탁자 위 서류',17,71]]
+
+function choose(n){level=n;missions=bank[n].map((m,i)=>places[i].concat(m))
+ document.querySelectorAll('.lv').forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
+ $('topics').textContent='문제: '+bank[n].map(q=>q[0]).join(' · ')}
+function toggleSound(){mute=!mute;stopVoice();$('sound').textContent=mute?'소리 켜기':'소리 끄기'}
+function stopVoice(){window.speechSynthesis?.cancel()}
+function say(s){stopVoice();if(!mute&&window.speechSynthesis){let u=new SpeechSynthesisUtterance(s);u.lang='ko-KR';u.rate=.9;speechSynthesis.speak(u)}}
+function tone(f){if(mute||!ctx)return;let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.connect(g);g.connect(ctx.destination);g.gain.value=.12;g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.6);o.start();o.stop(ctx.currentTime+.6)}
+function pop(s){B.innerHTML=s;if(!B.open)B.showModal()}
+function clearShots(){shots.forEach(clearTimeout);shots=[];stopVoice()}
+function hint(i){hints.add(i);$('note').textContent='힌트: '+missions[i][8]}
+
+function home(){L.innerHTML='<div class=shade><span class=who>'+TEACHER+'</span><h1>우리 집 탈출 작전</h1><p>거실 문이 잠겼어요! 집 안의 물건 4개를 눌러 문제를 풀고<br>비밀번호를 모아 현관문을 열어 보세요.</p><div class=levels><button class=lv onclick="choose(0)">1단계 처음</button><button class=lv onclick="choose(1)">2단계 보통</button><button class=lv onclick="choose(2)">3단계 도전</button></div><div id=topics></div><p class=rule>두 번 틀리면 다시 도전해요. ★★★ 다 맞힘 · ★★ 힌트 보고 다 맞힘 · ★ 한 번 틀림</p><div><select id=mins aria-label="제한 시간"><option selected value=0>시간 제한 없음</option><option value=10>10분</option><option value=5>5분</option></select> <button class=go onclick="intro()">시작하기 ▶</button></div></div>'}
+
+const R=document.getElementById('room')
+function cam(x,y,z){let c=document.getElementById('cam');c.style.transformOrigin=x+'% '+y+'%';c.style.transform='scale('+z+')'}
+function caption(s){let c=document.getElementById('caption');if(c)c.textContent=s;say(s)}
+function film(file,fallback){L.innerHTML='<div class=film id=caption></div>';let v=document.createElement('video');v.muted=true;v.playsInline=true;v.autoplay=true;v.src=file
+ let used=false;v.onerror=()=>{if(!used){used=true;fallback()}};v.oncanplay=()=>{if(used)return;used=true;L.prepend(v);v.play().catch(()=>{})};setTimeout(()=>{if(!used){used=true;v.removeAttribute('src');fallback()}},1500)}
+function at(t,f){shots.push(setTimeout(f,t))}
+function intro(){try{ctx=new AudioContext()}catch{}limit=+$('mins').value*60;code=Array.from({length:4},()=>Math.floor(Math.random()*10))
+ C.innerHTML='<button onclick="play()">설명 건너뛰기</button>'
+ let lines=[[0,'저녁 일곱 시. 거실에서 편안히 쉬고 있었어요.'],[4500,'철컥! 갑자기 현관문이 잠겼습니다.'],[9000,'휴대폰, 컴퓨터, 텔레비전, 서류에 비밀번호가 숨어 있어요.'],[13500,'문제를 풀고 숫자 네 개를 모아 문을 열어 보세요.']]
+ film(MEDIA.intro,()=>{cam(55,15,1.9);at(4500,()=>{cam(84,45,2.3);R.classList.add('locking');tone(180);setTimeout(()=>tone(120),180)});at(8000,()=>R.classList.remove('locking'));at(9000,()=>{cam(50,82,2.4);R.classList.add('ring');tone(660)});at(13500,()=>{R.classList.remove('ring');cam(50,50,1)})})
+ lines.forEach(([t,s])=>at(t,()=>caption(s)));at(17500,play)}
+function play(){if(active)return;clearShots();cam(50,50,1);R.classList.remove('ring','locking');active=true;end=Date.now()+limit*1000;draw();tick();clearInterval(timer);timer=setInterval(tick,250);say('번호가 붙은 물건을 눌러 보세요.')}
+function fmt(x){return [Math.floor(x/60),x%60].map(n=>String(n).padStart(2,'0')).join(':')}
+function tick(){if(!active)return;let n=Math.ceil((end-Date.now())/1000);T.textContent=limit?fmt(Math.max(n,0)):'시간 제한 없음'
+ if(limit&&n<=0){active=false;pop('<h2>시간이 다 됐어요</h2><p>괜찮아요. 시간 제한 없이 마저 풀어 볼까요?</p><button class=go onclick="limit=0;active=true;B.close()">이어서 풀기</button> <button onclick="location.reload()">처음으로</button>')}}
+function draw(){L.innerHTML=missions.map(([a,x,y],i)=>'<button class="spot '+(done[i]?'ok':'')+'" style="left:'+x+'%;top:'+y+'%" onclick="ask('+i+')">'+(done[i]?'✓':i+1)+' '+a+'</button>').join('')+'<button class=spot style="left:85%;top:58%;color:#ffd37a" onclick="lock()">🚪 현관문</button>'
+ S.innerHTML=names[level]+' · 틀린 횟수 '+errors+'/2 · 비밀번호 <b>'+code.map((n,i)=>done[i]?n:'＿').join(' ')+'</b> · '+(done.filter(Boolean).length===4?'현관문을 누르세요':'물건 4개를 눌러 보세요')
+ C.innerHTML='<button onclick="pauseGame()">잠깐 멈춤</button>'}
+function pauseGame(){let t=Date.now();active=false;pop('<h2>잠깐 쉬는 중</h2><button class=go onclick="end+=Date.now()-'+t+';active=true;B.close()">계속하기</button> <button onclick="location.reload()">처음으로</button>')}
+B.oncancel=e=>{if(!active)e.preventDefault()}
+const back='<button onclick="stopVoice();B.close()">거실로 돌아가기</button>'
+function readQ(i){let m=missions[i];say(m[3]+'. '+m[4]+' '+m[5].map((s,j)=>(j+1)+'번, '+s).join('. '))}
+function ask(i){let [a,x,y,title,q,opts,k,why]=missions[i];tone(410)
+ pop('<small>'+names[level]+' · 문제 '+(i+1)+' · '+a+'</small><h2>'+title+'</h2><p>'+q+'</p>'+(done[i]
+  ?'<p><b style="color:#a8f0c9">정답! 비밀번호 '+(i+1)+'번째 숫자는 '+code[i]+'</b></p><p>'+why+'</p>'
+  :opts.map((s,j)=>'<button class=choice onclick="answer('+i+','+j+',this)">'+(j+1)+'. '+s+'</button>').join('')+'<button onclick="readQ('+i+')">🔊 읽어 주기</button> <button onclick="hint('+i+')">💡 힌트 보기</button><p id=note></p>')+back)}
+function answer(i,j,el){if(j===missions[i][6]){done[i]=true;draw();ask(i);tone(830);say('정답입니다!')}
+ else{errors++;tone(130);draw();if(errors>=2){active=false;clearInterval(timer);stopVoice();pop('<small>'+names[level]+'</small><h2>아쉬워요, 두 번 틀렸어요</h2><p>'+missions[i][7]+'</p><button class=go onclick="retry()">같은 단계 다시 하기</button> <button onclick="location.reload()">단계 고르기</button>');return}
+  el.disabled=true;el.style.opacity=.45;$('note').textContent='다시 생각해 볼까요? 한 번 더 틀리면 처음부터예요. 힌트를 써도 좋아요.'}}
+function retry(){B.close();errors=0;hints.clear();done=[];code=code.map(()=>Math.floor(Math.random()*10));active=false;play()}
+function lock(){if(done.filter(Boolean).length<4)return pop('<h2>문이 아직 잠겨 있어요</h2><p>아직 풀지 않은 물건이 있어요.</p>'+back)
+ pop('<b>현관문 · 모은 비밀번호 '+code.join(' ')+'</b><div id=pin>----</div><div id=keys>'+[1,2,3,4,5,6,7,8,9,'지움',0,'열기'].map(n=>'<button onclick="press(this.textContent)">'+n+'</button>').join('')+'</div><p id=note></p>'+back)}
+function press(n){let p=$('pin'),v=p.textContent.replaceAll('-','');if(n==='열기'){if(v===code.join(''))return win();tone(130);$('note').textContent='숫자 순서를 다시 확인해 보세요.';v=''}else v=n==='지움'?v.slice(0,-1):(v+n).slice(0,4);p.textContent=v.padEnd(4,'-')}
+function win(){active=false;clearInterval(timer);B.close();S.textContent='탈출 성공';C.innerHTML='<button onclick="result()">인증서 보기</button>'
+ film(MEDIA.exit,()=>{cam(84,45,1.8);$('led').classList.add('green');tone(880);at(1200,()=>R.classList.add('open'));at(2600,()=>R.classList.add('flash'))})
+ at(300,()=>caption('삐리릭! 비밀번호가 맞았어요. 문이 열립니다.'));at(3500,()=>caption('탈출 성공! 정말 잘하셨어요.'))
+ ;[392,494,587,784].forEach((f,i)=>at(3500+250*i,()=>tone(f)));at(8000,result)}
+function result(){clearShots();cam(50,50,1);let star=errors?'★':hints.size?'★★':'★★★'
+ pop('<div id=cert><b>'+TEACHER+'의 디지털 안전 교실</b><h2>'+names[level]+'<br>우리 집 탈출 인증서</h2><input placeholder="이름을 적어 주세요" maxlength=15><h2 style="color:#ffd37a">'+star+'</h2>힌트 '+hints.size+'개 · 틀림 '+errors+'번 · '+new Date().toLocaleDateString('ko-KR')+'<p>'+bank[level].map(m=>m[0]).join(' · ')+'</p><small>지도 강사 · '+TEACHER+'</small></div><button onclick="window.print()">인쇄하기</button> <button onclick="location.reload()">단계 고르기</button>')}
+{let g=$('city'),x=345,h='';while(x<585){let w=Math.min(22+Math.random()*30,585-x),y=270+Math.random()*110;h+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+(415-y)+'"/>';for(let yy=y+8;yy<405;yy+=14)for(let xx=x+5;xx<x+w-6;xx+=9)if(Math.random()<.35)h+='<rect x="'+xx+'" y="'+yy+'" width="4" height="6" fill="#ffd77a"/>';x+=w+3}g.innerHTML=h}
+{let im=$('photo');im.onload=()=>R.classList.add('hasPhoto');im.src=MEDIA.photo}
+home();choose(0)
+</script>
+</body>
+</html>
